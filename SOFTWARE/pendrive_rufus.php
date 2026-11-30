@@ -100,5 +100,8 @@
         </div>
     </footer>
 
+    <!-- Menu Entrar/Sair e editor de conteúdo (o editor só aparece para administradores) -->
+    <script src="../JS/api.js"></script>
+    <script src="../JS/editor.js"></script>
 </body>
 </html>

@@ -175,8 +175,9 @@ async function excluirUsuario(usuario) {
     return;
   }
 
-  boasVindas.textContent = `Conectado como ${usuarioLogado.nome}. Aqui você gerencia as páginas da pesquisa e as contas do site.`;
+  boasVindas.textContent = `Conectado como ${usuarioLogado.nome}. Aqui você gerencia a pesquisa, o conteúdo das páginas e as contas do site.`;
   conteudoAdmin.hidden = false;
   carregarPaginas();
   carregarUsuarios();
+  iniciarConteudo(); // editor de conteúdo das páginas (JS/admin_conteudo.js)
 })();

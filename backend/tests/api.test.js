@@ -247,3 +247,148 @@ test('13. JSON malformado e rota inexistente', async () => {
   const cliente = criarCliente();
   assert.strictEqual((await cliente('GET', '/api/nao-existe')).status, 404);
 });
+
+// =====================================================================
+// Editor de conteúdo das páginas (/api/conteudo)
+// ---------------------------------------------------------------------
+// Estes testes criam uma página temporária (SOFTWARE/teste_conteudo_XXXX.php)
+// e editam só ela, nunca as páginas reais. No final, apagam a página, a
+// imagem de teste, o histórico criado e devolvem o menu de Software ao
+// que era antes.
+// =====================================================================
+
+const fs = require('fs');
+const path = require('path');
+const { PASTA_HISTORICO } = require('../controllers/conteudoController');
+
+const RAIZ = path.join(__dirname, '..', '..');
+const MENU_SOFTWARE = path.join(RAIZ, 'SOFTWARE', 'problemas_software.php');
+const menuOriginal = fs.readFileSync(MENU_SOFTWARE, 'utf8');
+const historicoMenu = path.join(PASTA_HISTORICO, 'SOFTWARE__problemas_software.php');
+const versoesMenuAntes = fs.existsSync(historicoMenu) ? fs.readdirSync(historicoMenu) : [];
+const arquivoTeste = `teste_conteudo_${sufixo}`;
+const urlTeste = `SOFTWARE/${arquivoTeste}.php`;
+const imagensEnviadas = [];
+// PNG de 1x1 pixel
+const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+
+after(() => {
+  fs.rmSync(path.join(RAIZ, urlTeste), { force: true });
+  fs.rmSync(path.join(PASTA_HISTORICO, `SOFTWARE__${arquivoTeste}.php`), { recursive: true, force: true });
+  fs.writeFileSync(MENU_SOFTWARE, menuOriginal);
+  if (fs.existsSync(historicoMenu)) {
+    for (const v of fs.readdirSync(historicoMenu)) {
+      if (!versoesMenuAntes.includes(v)) fs.rmSync(path.join(historicoMenu, v));
+    }
+  }
+  for (const imagem of imagensEnviadas) fs.rmSync(path.join(RAIZ, imagem), { force: true });
+
+  // Pastas que os testes criaram e ficaram vazias.
+  for (const pasta of [historicoMenu, PASTA_HISTORICO, path.join(RAIZ, 'IMG', 'ENVIADAS')]) {
+    if (fs.existsSync(pasta) && fs.readdirSync(pasta).length === 0) fs.rmdirSync(pasta);
+  }
+});
+
+async function entrarComoAdmin() {
+  const admin = criarCliente();
+  await admin('POST', '/api/login', { email: contas.admin, senha: senhaTeste });
+  return admin;
+}
+
+test('14. editor de conteúdo: sem login 401 e usuário comum 403', async () => {
+  const anonimo = criarCliente();
+  assert.strictEqual((await anonimo('PUT', '/api/conteudo', { url: 'HTML/sobre.php', html: '<p>x</p>' })).status, 401);
+  assert.strictEqual((await anonimo('POST', '/api/conteudo/paginas', {})).status, 401);
+
+  const comum = criarCliente();
+  const email = `editor-comum-${sufixo}@teste.local`;
+  await comum('POST', '/api/cadastro', { nome: 'Comum Editor', email, senha: senhaTeste, confirmarSenha: senhaTeste, tipoConta: 'usuario' });
+  await comum('POST', '/api/login', { email, senha: senhaTeste });
+  assert.strictEqual((await comum('PUT', '/api/conteudo', { url: 'HTML/sobre.php', html: '<p>x</p>' })).status, 403);
+  assert.strictEqual((await comum('GET', '/api/conteudo/paginas')).status, 403);
+  assert.strictEqual((await comum('POST', '/api/conteudo/imagens', { dados: PNG })).status, 403);
+});
+
+test('15. editor de conteúdo: cria página nova com menu e pesquisa', async () => {
+  const admin = await entrarComoAdmin();
+  const nova = {
+    titulo: 'Teste automático <b>conteúdo</b>', secao: 'SOFTWARE', arquivo: arquivoTeste,
+    resumo: 'Página criada pelos testes automáticos.', noMenu: true, naPesquisa: true,
+    tipo: 'software', palavrasChave: 'teste automatico, editor'
+  };
+
+  assert.strictEqual((await admin('POST', '/api/conteudo/paginas', { ...nova, secao: 'HTML' })).status, 400);
+  assert.strictEqual((await admin('POST', '/api/conteudo/paginas', { ...nova, arquivo: '../backend/x' })).status, 400);
+  assert.strictEqual((await admin('POST', '/api/conteudo/paginas', { ...nova, arquivo: 'sem_internet' })).status, 409);
+  assert.strictEqual((await admin('POST', '/api/conteudo/paginas', { ...nova, imagem: 'backend/.env' })).status, 400);
+
+  const criada = await admin('POST', '/api/conteudo/paginas', nova);
+  assert.strictEqual(criada.status, 201);
+  assert.strictEqual(criada.dados.url, urlTeste);
+
+  // O arquivo tem o menu, o rodapé e o editor do modelo, e o título vira texto (não HTML).
+  const arquivo = fs.readFileSync(path.join(RAIZ, urlTeste), 'utf8');
+  assert.ok(arquivo.includes('id="headerNav"') && arquivo.includes('id="footerContainer"'));
+  assert.ok(arquivo.includes('JS/editor.js'));
+  assert.ok(arquivo.includes('Teste automático &lt;b&gt;conteúdo&lt;/b&gt;'));
+
+  // A página é entregue pelo servidor, entra no menu da seção e na pesquisa.
+  assert.strictEqual((await admin('GET', '/' + urlTeste)).status, 200);
+  assert.ok(fs.readFileSync(MENU_SOFTWARE, 'utf8').includes(`href="${arquivoTeste}.php"`));
+  const busca = await admin('GET', '/api/paginas?busca=' + encodeURIComponent('teste automatico, editor'));
+  assert.ok(busca.dados.paginas.some((p) => p.url === urlTeste));
+
+  const editaveis = await admin('GET', '/api/conteudo/paginas');
+  assert.ok(editaveis.dados.some((p) => p.url === urlTeste));
+  assert.ok(!editaveis.dados.some((p) => p.url === 'HARDWARE/hardware.php'));
+});
+
+test('16. editor de conteúdo: salva limpando código perigoso e restaura versão', async () => {
+  const admin = await entrarComoAdmin();
+  const antes = fs.readFileSync(path.join(RAIZ, urlTeste), 'utf8');
+
+  const html = '<h1>Título editado</h1><p onclick="alert(1)" style="color:red">Texto <strong>novo</strong>'
+    + '<a href="javascript:alert(1)">ruim</a> <a href="sem_internet.php">bom</a></p>'
+    + '<script>alert(1)</script><img src="x.png" onerror="alert(1)">';
+  const salva = await admin('PUT', '/api/conteudo', { url: urlTeste, html });
+  assert.strictEqual(salva.status, 200);
+  assert.strictEqual(salva.dados.removido, true);
+
+  const depois = fs.readFileSync(path.join(RAIZ, urlTeste), 'utf8');
+  const main = depois.slice(depois.indexOf('<main'), depois.indexOf('</main>'));
+  assert.ok(main.includes('<h1>Título editado</h1>') && main.includes('<strong>novo</strong>'));
+  assert.ok(main.includes('<a href="sem_internet.php">bom</a>'));
+  for (const proibido of ['<script', 'onclick', 'onerror', 'javascript:', 'style=']) {
+    assert.ok(!main.includes(proibido), `não deveria conter ${proibido}`);
+  }
+  // Fora do <main> nada muda.
+  assert.strictEqual(depois.slice(0, depois.indexOf('<main')), antes.slice(0, antes.indexOf('<main')));
+
+  // Páginas que não podem ser editadas e endereços inválidos.
+  for (const url of ['HARDWARE/hardware.php', 'HTML/index.php', 'HTML/admin.php', '../backend/.env', 'SOFTWARE/nao_existe.php']) {
+    assert.ok([400, 404].includes((await admin('PUT', '/api/conteudo', { url, html: '<p>x</p>' })).status), url);
+  }
+  assert.strictEqual((await admin('PUT', '/api/conteudo', { url: urlTeste, html: '<script>x</script>' })).status, 400);
+
+  // A versão anterior foi guardada e pode ser restaurada.
+  const versoes = await admin('GET', '/api/conteudo/versoes?url=' + encodeURIComponent(urlTeste));
+  assert.strictEqual(versoes.dados.length, 1);
+  assert.ok(!Number.isNaN(Date.parse(versoes.dados[0].data)));
+  assert.strictEqual((await admin('POST', '/api/conteudo/restaurar', { url: urlTeste, versao: '../../.env' })).status, 400);
+  assert.strictEqual((await admin('POST', '/api/conteudo/restaurar', { url: urlTeste, versao: versoes.dados[0].versao })).status, 200);
+  assert.strictEqual(fs.readFileSync(path.join(RAIZ, urlTeste), 'utf8'), antes);
+});
+
+test('17. editor de conteúdo: envio de imagem confere o tipo do arquivo', async () => {
+  const admin = await entrarComoAdmin();
+
+  const ok = await admin('POST', '/api/conteudo/imagens', { nome: 'Foto de Teste.png', dados: PNG });
+  assert.strictEqual(ok.status, 201);
+  imagensEnviadas.push(ok.dados.caminho);
+  assert.match(ok.dados.caminho, /^IMG\/ENVIADAS\/\d+-foto_de_teste\.png$/);
+  assert.strictEqual((await admin('GET', '/' + ok.dados.caminho)).status, 200);
+
+  // Um arquivo de texto com nome de imagem é recusado.
+  const falso = 'data:image/png;base64,' + Buffer.from('<?php echo 1; ?>').toString('base64');
+  assert.strictEqual((await admin('POST', '/api/conteudo/imagens', { nome: 'x.png', dados: falso })).status, 400);
+});

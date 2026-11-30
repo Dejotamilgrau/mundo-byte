@@ -1,0 +1,135 @@
+/* Barra do editor de conteúdo (JS/editor.js).
+   Só é carregado quando um administrador abre uma página. Usa as cores do site. */
+
+#barraEditor {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1000;
+    max-width: min(760px, calc(100vw - 32px));
+    padding: 10px;
+    background-color: #fff;
+    border-top: 4px solid #369831;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    font-size: 14px;
+}
+
+#barraEditor > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* O atributo hidden precisa vencer o display:flex acima */
+#barraEditor [hidden] {
+    display: none !important;
+}
+
+#barraEditor button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 4px;
+    background-color: #e8f3e7;
+    color: #003F09;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#barraEditor button:hover {
+    background-color: #d5ead1;
+}
+
+#barraEditor button:focus-visible {
+    outline: 3px solid #369831;
+    outline-offset: 2px;
+}
+
+#barraEditor .botaoPrincipal {
+    background-color: #013300;
+    color: #fff;
+    font-weight: bold;
+}
+
+#barraEditor .botaoPrincipal:hover {
+    background-color: #369831;
+}
+
+#barraEditor .botaoSecundario {
+    background-color: #666666;
+    color: #fff;
+}
+
+#barraEditor .botaoNegrito {
+    font-weight: bold;
+}
+
+#barraEditor .botaoItalico {
+    font-style: italic;
+}
+
+/* Mensagens da barra */
+#avisoEditor {
+    margin: 0 0 8px;
+    padding: 6px 10px;
+    border-left: 4px solid;
+    border-radius: 4px;
+    line-height: 20px;
+}
+
+#avisoEditor.avisoOk {
+    color: #003F09;
+    border-color: #369831;
+    background-color: #f3f9ec;
+}
+
+#avisoEditor.avisoErro {
+    color: #7a1010;
+    border-color: #c62828;
+    background-color: #fdecea;
+}
+
+/* Lista de versões anteriores */
+#painelVersoes {
+    display: block !important;
+    max-height: 240px;
+    overflow-y: auto;
+    margin-bottom: 8px;
+    color: #003F09;
+}
+
+#painelVersoes[hidden] {
+    display: none !important;
+}
+
+#painelVersoes ul {
+    margin-top: 6px;
+}
+
+#painelVersoes li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 0;
+    border-bottom: 1px solid #D9D9D9;
+}
+
+/* Conteúdo em edição: contorno tracejado para mostrar o que pode ser mudado */
+main.emEdicao {
+    outline: 2px dashed #369831;
+    outline-offset: 8px;
+    border-radius: 2px;
+    cursor: text;
+}
+
+main.emEdicao:focus {
+    outline-style: solid;
+}
+
+/* Espaço no fim da página para a barra não cobrir o rodapé */
+body:has(#barraEditor) {
+    padding-bottom: 90px;
+}

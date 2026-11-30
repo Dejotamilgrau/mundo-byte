@@ -24,3 +24,6 @@ dist/
 
 # Credenciais de teste locais
 *.local
+
+# Histórico de versões das páginas editadas pela área Admin (fica só no computador)
+backend/historico/

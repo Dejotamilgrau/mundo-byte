@@ -43,9 +43,10 @@
 
             <!-- ===== Gerenciamento das páginas do site (CRUD) ===== -->
             <section class="blocoAdmin">
-                <h2>PÁGINAS DO SITE</h2>
+                <h2>PÁGINAS NA PESQUISA</h2>
                 <p>Estas são as páginas que aparecem na pesquisa da página inicial. Excluir remove a página
-                    da pesquisa, mas não apaga o arquivo do site.</p>
+                    da pesquisa, mas não apaga o arquivo do site. Para mudar o texto de uma página, use a seção
+                    <a href="#conteudoPaginas">Conteúdo das páginas</a>.</p>
 
                 <form id="formPagina" class="formAdmin">
                     <h3 id="tituloFormPagina">Cadastrar nova página</h3>
@@ -86,6 +87,71 @@
 
             <hr>
 
+            <!-- ===== Conteúdo das páginas: editar textos e criar páginas (JS/admin_conteudo.js) ===== -->
+            <section class="blocoAdmin" id="conteudoPaginas">
+                <h2>CONTEÚDO DAS PÁGINAS</h2>
+                <p>Para mudar os textos de uma página, clique em <strong>Editar</strong> na lista abaixo (ou abra a
+                    página e use o botão <strong>Editar esta página</strong>, no canto da tela). Antes de cada
+                    salvamento o site guarda a versão anterior, que pode ser restaurada em
+                    <strong>Versões anteriores</strong>.</p>
+
+                <form id="formNovaPagina" class="formAdmin">
+                    <h3>Criar página nova</h3>
+
+                    <label for="nova-titulo">Título</label>
+                    <input id="nova-titulo" name="titulo" type="text" maxlength="150" required
+                        placeholder="Ex.: Computador desliga sozinho">
+
+                    <label for="nova-secao">Seção</label>
+                    <select id="nova-secao" name="secao" required>
+                        <option value="SOFTWARE">Problemas de Software</option>
+                        <option value="HARDWARE">Problemas de Hardware</option>
+                    </select>
+
+                    <label for="nova-arquivo">Nome do arquivo</label>
+                    <input id="nova-arquivo" name="arquivo" type="text" maxlength="60" pattern="[a-z0-9_]{3,60}"
+                        placeholder="Preenchido a partir do título">
+                    <small id="nova-endereco" class="dicaCampo"></small>
+
+                    <label for="nova-resumo">Resumo do problema</label>
+                    <textarea id="nova-resumo" name="resumo" rows="2" minlength="10" maxlength="300" required
+                        placeholder="Uma ou duas frases. Aparece no menu da seção e no começo da página."></textarea>
+
+                    <label for="nova-imagem">Imagem (opcional, até 2 MB)</label>
+                    <input id="nova-imagem" name="imagem" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+
+                    <label class="opcaoCheck"><input type="checkbox" name="noMenu" checked> Colocar no menu da seção</label>
+                    <label class="opcaoCheck"><input type="checkbox" name="naPesquisa" checked> Colocar na pesquisa da página inicial</label>
+
+                    <div id="camposPesquisa">
+                        <label for="nova-tipo">Tipo (para os filtros da pesquisa)</label>
+                        <select id="nova-tipo" name="tipo">
+                            <option value="software">Software</option>
+                            <option value="hardware">Hardware</option>
+                            <option value="tutorial">Tutorial</option>
+                        </select>
+
+                        <label for="nova-palavras">Palavras-chave (separadas por vírgula)</label>
+                        <textarea id="nova-palavras" name="palavrasChave" rows="2"></textarea>
+                    </div>
+
+                    <div class="botoesForm">
+                        <button type="submit">Criar página</button>
+                    </div>
+                </form>
+
+                <div class="tabelaRolagem">
+                    <table class="tabelaAdmin">
+                        <thead>
+                            <tr><th>Página</th><th>Endereço</th><th>Ações</th></tr>
+                        </thead>
+                        <tbody id="tabelaConteudo"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <hr>
+
             <!-- ===== Gerenciamento das contas ===== -->
             <section class="blocoAdmin">
                 <h2>CONTAS</h2>
@@ -120,6 +186,7 @@
 
     <!-- Integração com o backend -->
     <script src="../JS/api.js"></script>
+    <script src="../JS/admin_conteudo.js"></script>
     <script src="../JS/admin.js"></script>
 </body>
 

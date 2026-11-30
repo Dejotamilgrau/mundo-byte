@@ -152,3 +152,45 @@
     color: #8a6100;
     font-weight: bold;
 }
+
+/* ===== Seção "Conteúdo das páginas" (JS/admin_conteudo.js) ===== */
+
+/* Caixas de seleção ficam do tamanho normal, ao lado do texto */
+.formAdmin .opcaoCheck {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    color: #333333;
+}
+
+.formAdmin .opcaoCheck input {
+    width: auto;
+    accent-color: #369831;
+}
+
+.formAdmin input[type="file"] {
+    background-color: transparent;
+    padding: 6px 0;
+}
+
+/* Endereço que a página nova vai ter */
+.dicaCampo {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #666666;
+}
+
+#camposPesquisa {
+    display: flex;
+    flex-direction: column;
+}
+
+#camposPesquisa[hidden] {
+    display: none;
+}
+
+.mensagem a {
+    color: #003F09;
+    font-weight: bold;
+}

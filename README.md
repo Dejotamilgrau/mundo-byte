@@ -14,7 +14,7 @@ Nesta etapa do projeto foi desenvolvido o **backend**: um servidor em Node.js qu
 - **Problemas de software** – tutoriais e soluções para Windows e Linux (pen drive de boot, sistema corrompido, drivers, som, disco cheio etc.).
 - **Sobre nós** – quem somos, missão e visão da turma.
 - **Entrar** e **Cadastro** – login e criação de conta. No cadastro dá para escolher entre conta de usuário ou de administrador; a de administrador fica **pendente** até ser aprovada por um administrador.
-- **Admin** (só para administradores) – gerenciamento das páginas da pesquisa e das contas.
+- **Admin** (só para administradores) – gerenciamento das páginas da pesquisa, do **conteúdo das páginas** (editar textos e criar páginas novas) e das contas.
 
 ## Tecnologias
 
@@ -45,6 +45,8 @@ mundo-byte/
 │   ├── login.js       # formulário de login
 │   ├── cadastro.js    # formulário de cadastro
 │   ├── admin.js       # área administrativa
+│   ├── admin_conteudo.js   # seção "Conteúdo das páginas" da área Admin
+│   ├── editor.js      # editor de texto das páginas (só aparece para administradores)
 │   ├── hardware_script.js  # explorador interativo da Visão do computador
 │   └── hardware_textos.js  # textos das peças do explorador
 ├── SQL/           # arquivos antigos da conexão em PHP (não são mais usados)
@@ -53,10 +55,11 @@ mundo-byte/
 │   ├── config/db.js       # conexão com o banco
 │   ├── middlewares/       # autenticacao.js: exigirLogin e exigirAdmin
 │   ├── routes/            # quais endereços (URLs) chamam quais funções
-│   ├── controllers/       # o que cada rota faz (login, CRUD de páginas e de contas)
+│   ├── controllers/       # o que cada rota faz (login, CRUD de páginas, contas e editor de conteúdo)
 │   ├── scripts/           # criarAdmin.js: cria o primeiro administrador
 │   ├── sql/               # ajustes.sql e backup do banco original
 │   ├── tests/             # testes automáticos
+│   ├── historico/         # versões anteriores das páginas editadas (criada sozinha, fica fora do Git)
 │   ├── .env.example       # modelo das configurações (copiar para .env)
 │   └── package.json       # dependências e comandos (npm start, npm test...)
 ├── docs/          # registro do desenvolvimento, testes e prints
@@ -134,7 +137,7 @@ Com o MariaDB ligado, dentro de `backend`:
 npm test
 ```
 
-São 13 testes automáticos (login, permissões, CRUD, pesquisa, segurança). Eles criam contas temporárias e apagam tudo no final. Detalhes em [docs/TESTES.md](docs/TESTES.md).
+São 17 testes automáticos (login, permissões, CRUD, pesquisa, editor de conteúdo, segurança). Eles criam contas e uma página temporárias e apagam tudo no final. Detalhes em [docs/TESTES.md](docs/TESTES.md).
 
 ## Rotas da API
 
@@ -152,6 +155,24 @@ São 13 testes automáticos (login, permissões, CRUD, pesquisa, segurança). El
 | GET | `/api/usuarios` | administrador | Lista as contas |
 | PUT | `/api/usuarios/:id/aprovar` | administrador | Aprova um pedido de administrador |
 | DELETE | `/api/usuarios/:id` | administrador | Exclui uma conta |
+| GET | `/api/conteudo/paginas` | administrador | Lista as páginas que podem ser editadas |
+| POST | `/api/conteudo/paginas` | administrador | Cria uma página nova (arquivo, menu da seção e pesquisa) |
+| PUT | `/api/conteudo` | administrador | Salva o novo conteúdo de uma página |
+| GET | `/api/conteudo/versoes?url=` | administrador | Lista as versões anteriores de uma página |
+| POST | `/api/conteudo/restaurar` | administrador | Volta uma página para uma versão anterior |
+| POST | `/api/conteudo/imagens` | administrador | Envia uma imagem (PNG, JPG, GIF ou WEBP, até 2 MB) |
+
+## Editor de conteúdo das páginas
+
+Além do catálogo da pesquisa, o administrador pode mudar o **texto das páginas** e **criar páginas novas** pelo próprio site.
+
+- **Editar:** com uma conta de administrador, abra qualquer página de Software, de Hardware ou o "Sobre nós" e clique em **Editar esta página** (barra no canto da tela). O conteúdo fica editável como num editor de texto, com botões de negrito, título, lista, link e imagem. O cabeçalho, o menu e o rodapé não mudam.
+- **Versões anteriores:** antes de cada salvamento, a versão atual vai para `backend/historico/` (até 20 por página). Pelo botão **Versões anteriores** dá para voltar a qualquer uma delas.
+- **Criar página:** na área Admin, seção **Conteúdo das páginas**. A página nova sai com o mesmo cabeçalho e rodapé do site e pode entrar automaticamente no menu da seção e na pesquisa.
+- **Segurança:** o servidor passa o HTML recebido por uma lista branca (biblioteca `sanitize-html`). Ficam só tags de texto; `<script>`, `onclick`, `style` e links `javascript:` são removidos. Imagens têm o tipo conferido pelos primeiros bytes do arquivo.
+- **Não editáveis:** a Visão do computador (montada pelo JavaScript), a Home, o login, o cadastro e a própria área Admin.
+
+> Quem já tinha rodado `npm install` precisa rodar de novo, por causa da biblioteca nova (`sanitize-html`).
 
 ## Segurança (nível básico)
 
@@ -162,6 +183,7 @@ São 13 testes automáticos (login, permissões, CRUD, pesquisa, segurança). El
 - Rotas de administrador protegidas por **middlewares** (401 sem login, 403 sem permissão).
 - Cookie de sessão `httpOnly` e `sameSite`.
 - A pasta `backend` (com o `.env`) **não é entregue** ao navegador.
+- O conteúdo salvo pelo editor passa por uma **lista branca de HTML** (sem scripts nem eventos), e a versão anterior fica guardada.
 
 ## Autores
 

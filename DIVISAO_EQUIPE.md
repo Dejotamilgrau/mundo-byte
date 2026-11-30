@@ -124,3 +124,28 @@ Navegador (HTML/CSS/JS)  ──fetch──►  Express (server.js)  ──►  r
 **Como funciona:** as páginas continuam iguais visualmente. O JavaScript impede o envio "tradicional" do formulário (`preventDefault`), envia os dados em JSON com `fetch` e mostra a resposta (verde para sucesso, vermelho para erro). Os textos vindos do banco são colocados com `textContent`, nunca `innerHTML`, para evitar injeção de HTML.
 
 **Sugestão para a apresentação:** abrir o DevTools (F12 → aba Rede/Network) e mostrar a requisição do login indo para `/api/login` e a resposta JSON voltando. Rodar `npm test` ao vivo e mostrar os 13 testes passando.
+
+---
+
+## Editor de conteúdo das páginas (acrescentado depois)
+
+**Responsável:** a definir pela equipe.
+
+**O que faz:** deixa o administrador editar o texto das páginas pelo próprio site, criar páginas novas e voltar versões anteriores. O catálogo da pesquisa (CRUD do Gabriel) continua igual: os dois sistemas funcionam juntos.
+
+| Arquivos | O que é |
+|---|---|
+| `backend/controllers/conteudoController.js` | `listarEditaveis`, `salvar`, `listarVersoes`, `restaurar`, `criarPagina`, `enviarImagem` |
+| `backend/routes/conteudoRoutes.js` | Rotas `/api/conteudo/...` (todas só administrador, limite de 3 MB) |
+| `JS/editor.js` + `CSS/editor_estilo.css` | Barra "Editar esta página" e modo de edição nas páginas |
+| `JS/admin_conteudo.js` + seção nova em `HTML/admin.php` | Lista de páginas editáveis e formulário "Criar página nova" |
+| Testes 14 a 17 em `backend/tests/api.test.js` | Permissões, criação, limpeza de código perigoso, versões e imagens |
+
+**Como funciona:**
+- O `editor.js` liga o `contenteditable` no `<main>` da página e usa `document.execCommand` para negrito, títulos, listas e links.
+- Ao salvar, o navegador envia o HTML do `<main>` (`PUT /api/conteudo`). O servidor passa ele pelo `sanitize-html` (lista branca de tags), copia a versão atual para `backend/historico/` e troca **só** o que está entre `<main>` e `</main>`.
+- Uma página nova é criada a partir de um modelo da seção (`sem_internet.php` em Software, `fonte_defeituosa.php` em Hardware), com o mesmo cabeçalho e rodapé. Opcionalmente entra no menu da seção e na tabela `paginas`.
+- Imagens enviadas vão para `IMG/ENVIADAS/`. O tipo é conferido pelos primeiros bytes (assinatura do arquivo), e não pelo nome.
+
+**Sugestão para a apresentação:** editar um texto ao vivo, salvar, mostrar a versão anterior em "Versões anteriores" e restaurar. Depois, tentar salvar um `<script>` e mostrar que ele é removido. Explicar por que é usada uma lista branca (o que pode) em vez de uma lista negra (o que não pode).
+

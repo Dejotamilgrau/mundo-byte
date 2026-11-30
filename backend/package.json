@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node --env-file=.env server.js",
     "criar-admin": "node --env-file=.env scripts/criarAdmin.js",
-    "test": "node --env-file=.env --test tests/"
+    "test": "node --env-file=.env --test tests/*.test.js"
   },
   "engines": {
     "node": ">=20.6"
@@ -16,6 +16,7 @@
     "bcrypt": "^6.0.0",
     "express": "^5.1.0",
     "express-session": "^1.18.1",
-    "mysql2": "^3.14.0"
+    "mysql2": "^3.14.0",
+    "sanitize-html": "^2.18.2"
   }
 }

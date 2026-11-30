@@ -4,7 +4,7 @@
 // Este arquivo:
 //   1. cria o servidor Express;
 //   2. liga a sessão (é ela que "lembra" quem fez login);
-//   3. registra as rotas da API (/api/...);
+//   3. registra as rotas da API (/api/...), incluindo o editor de conteúdo;
 //   4. entrega as páginas do site (HTML, CSS, imagens) para o navegador;
 //   5. trata erros e inicia o servidor na porta definida no .env.
 //
@@ -19,6 +19,7 @@ const { testarConexao } = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const paginasRoutes = require('./routes/paginasRoutes');
 const usuariosRoutes = require('./routes/usuariosRoutes');
+const conteudoRoutes = require('./routes/conteudoRoutes');
 
 const app = express();
 
@@ -28,10 +29,6 @@ if (!process.env.SESSAO_SEGREDO) {
   console.error('ERRO: defina SESSAO_SEGREDO no arquivo backend/.env (veja o .env.example).');
   process.exit(1);
 }
-
-// Permite ler o corpo das requisições em JSON (o frontend envia os
-// formulários nesse formato usando fetch).
-app.use(express.json({ limit: '20kb' }));
 
 // ---------------------------------------------------------------------
 // Sessão: depois do login, o servidor guarda o id do usuário na sessão e
@@ -48,6 +45,15 @@ app.use(session({
     maxAge: 2 * 60 * 60 * 1000 // 2 horas (o "Lembrar de mim" aumenta para 30 dias)
   }
 }));
+
+// Editor de conteúdo das páginas (só administrador). Fica ANTES do
+// express.json de 20 KB porque recebe páginas inteiras e imagens, e por
+// isso tem o próprio limite de 3 MB (veja routes/conteudoRoutes.js).
+app.use('/api/conteudo', conteudoRoutes);
+
+// Permite ler o corpo das requisições em JSON (o frontend envia os
+// formulários nesse formato usando fetch).
+app.use(express.json({ limit: '20kb' }));
 
 // ---------------------------------------------------------------------
 // Rotas da API. Todas começam com /api para não se misturar com as páginas.
