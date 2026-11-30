@@ -129,7 +129,7 @@ Navegador (HTML/CSS/JS)  ──fetch──►  Express (server.js)  ──►  r
 
 ## Editor de conteúdo das páginas (acrescentado depois)
 
-**Responsável:** a definir pela equipe.
+**Responsáveis:** Leonardo, Gabriel e Machado.
 
 **O que faz:** deixa o administrador editar o texto das páginas pelo próprio site, criar páginas novas e voltar versões anteriores. O catálogo da pesquisa (CRUD do Gabriel) continua igual: os dois sistemas funcionam juntos.
 

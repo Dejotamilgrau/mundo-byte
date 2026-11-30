@@ -87,7 +87,7 @@
 
             <hr>
 
-            <!-- ===== Conteúdo das páginas: editar textos e criar páginas (JS/admin_conteudo.js) ===== -->
+            <!-- ===== Conteúdo das páginas: editar textos e criar páginas (JS/admin_conteudo.js), Leonardo, Gabriel e Machado ===== -->
             <section class="blocoAdmin" id="conteudoPaginas">
                 <h2>CONTEÚDO DAS PÁGINAS</h2>
                 <p>Para mudar os textos de uma página, clique em <strong>Editar</strong> na lista abaixo (ou abra a

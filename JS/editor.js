@@ -1,5 +1,5 @@
 // =====================================================================
-// JS/editor.js — Editor de conteúdo das páginas (área administrativa)
+// JS/editor.js — Editor de conteúdo das páginas (responsáveis: Leonardo, Gabriel e Machado)
 // ---------------------------------------------------------------------
 // Incluído nas páginas de conteúdo (Software, Hardware e Sobre nós),
 // sempre depois do JS/api.js.

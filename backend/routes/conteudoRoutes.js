@@ -1,5 +1,5 @@
 // =====================================================================
-// routes/conteudoRoutes.js — Rotas do editor de conteúdo das páginas
+// routes/conteudoRoutes.js — Rotas do editor de conteúdo (responsáveis: Leonardo, Gabriel e Machado)
 // ---------------------------------------------------------------------
 // Todas as rotas são só para administradores:
 //   exigirLogin -> exigirAdmin -> função do controller

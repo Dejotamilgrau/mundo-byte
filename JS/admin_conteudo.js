@@ -1,5 +1,5 @@
 // =====================================================================
-// JS/admin_conteudo.js — Seção "Conteúdo das páginas" da área Admin
+// JS/admin_conteudo.js — Seção "Conteúdo das páginas" da área Admin (responsáveis: Leonardo, Gabriel e Machado)
 // ---------------------------------------------------------------------
 // Carregado antes do JS/admin.js. O admin.js chama iniciarConteudo()
 // depois de confirmar que quem está logado é administrador, e este

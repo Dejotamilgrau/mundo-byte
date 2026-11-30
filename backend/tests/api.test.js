@@ -249,7 +249,7 @@ test('13. JSON malformado e rota inexistente', async () => {
 });
 
 // =====================================================================
-// Editor de conteúdo das páginas (/api/conteudo)
+// Editor de conteúdo das páginas (/api/conteudo) (responsáveis: Leonardo, Gabriel e Machado)
 // ---------------------------------------------------------------------
 // Estes testes criam uma página temporária (SOFTWARE/teste_conteudo_XXXX.php)
 // e editam só ela, nunca as páginas reais. No final, apagam a página, a

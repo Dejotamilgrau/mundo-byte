@@ -1,5 +1,5 @@
 // =====================================================================
-// controllers/conteudoController.js — Editor de conteúdo das páginas
+// controllers/conteudoController.js — Editor de conteúdo das páginas (responsáveis: Leonardo, Gabriel e Machado)
 // ---------------------------------------------------------------------
 // O CRUD do paginasController mexe só no CATÁLOGO da pesquisa (tabela
 // "paginas"). Este controller mexe no CONTEÚDO dos arquivos .php:
