@@ -1,0 +1,25 @@
+﻿
+> mundo-byte-backend@1.0.0 test
+> node --env-file=.env --test tests/
+
+✔ 1. servidor inicia e entrega as páginas do site como HTML (48.4375ms)
+✔ 2. arquivos internos (backend, .env, SQL) não são acessíveis pelo navegador (4.2422ms)
+✔ 3. conexão com o banco de dados (1.6667ms)
+✔ 4. cadastro: validações, sucesso e e-mail repetido (111.925ms)
+✔ 5. login com credenciais inválidas e campos vazios (56.122ms)
+✔ 6. sem login: rotas protegidas respondem 401 (2.3715ms)
+✔ 7. usuário comum: faz login, consulta, mas é bloqueado nas rotas de administrador (62.1109ms)
+✔ 8. pedido de administrador fica pendente e só vale depois de aprovado (123.5507ms)
+✔ 9. administrador: CRUD completo de páginas (21.491ms)
+✔ 10. administrador: exclui contas, mas não a própria (7.3581ms)
+✔ 11. pesquisa: busca, filtro por tipo, paginação e tentativa de SQL Injection (6.4056ms)
+✔ 12. logout encerra a sessão (5.4143ms)
+✔ 13. JSON malformado e rota inexistente (2.0223ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 770.3717

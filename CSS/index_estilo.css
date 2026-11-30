@@ -1,7 +1,10 @@
 /* Será adicionado posteriormente uma imagem de 250px de altura, para auxiliar o usuário a utilizar nosso recurso*/
 #tutorialDeUso {
-    height: 250px;
-    background-color: rgb(88, 78, 78);
+    background-image: url("../IMG/tutorial.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 300px;
 }
 
 #listaResultadosPesquisa {
@@ -99,7 +102,40 @@
     text-decoration: none;
     color: white;
 }
+}
+
+/* ===== Adicionado na integração com o backend ===== */
+
+/* Os botões deixaram de ter um link dentro; a cor branca agora vai no próprio botão */
+#containerBotoesAcao>button{
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Botão desativado quando não há página anterior/seguinte */
+#containerBotoesAcao>button:disabled{
+    opacity: 0.5;
+    cursor: default;
+    background-color: #1c531b;
+}
+
+/* Faz o link do resultado ocupar a linha toda, para dar para clicar em qualquer lugar */
+a.itemResultado{
+    display: block;
+}
+
+/* Tipo da página (hardware, software...) ao lado do título */
+.tipoResultado{
+    font-size: 13px;
+    color: #003F09;
+    text-transform: uppercase;
 
 #containerBotoesAcao>button:hover{
     background-color: #369831;
+}
+
+ol>li{
+    list-style-type: decimal;
+    margin-left:50px;
 }

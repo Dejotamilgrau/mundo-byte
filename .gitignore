@@ -21,3 +21,6 @@ dist/
 
 # Variáveis de ambiente
 .env
+
+# Credenciais de teste locais
+*.local

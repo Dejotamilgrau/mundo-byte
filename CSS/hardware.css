@@ -1,149 +1,309 @@
+/* Feito por Amanda */
 
-/* =====================
-    Conteúdo principal
-========================*/
+/* ==========================================================
+   Página "Visão do computador" (HARDWARE/hardware.php)
+   Explorador interativo: imagem com áreas (#stage) + painel (#panel)
+   Usar junto com reset.css, base_estilo.css, layout_estilo.css,
+   header_estilo.css e footer_estilo.css
+   Tudo fica dentro de .explorador, assim não mexe no resto do site
+   ========================================================== */
 
-/* banner */
-section {
-    height: 50%;
+/* Cores usadas no explorador */
+.explorador {
+    --info: #8CC63C;          /* verde-claro = peça que só explica */
+    --abre: #00420c;          /* verde-escuro = peça que abre */
+    --verde: #369831;
+    --verde-escuro: #003F09;
+    --linha: #d7e8c4;         /* bordas */
+    --fraco: #5f6b5a;         /* texto mais fraquinho */
+    margin-top: 10px;
 }
-.container{
+
+/* O base_estilo.css deixa a linha com 30px e o texto justificado.
+   No explorador, as linhas ficam mais próximas e o texto alinhado à esquerda */
+.explorador * {
+    box-sizing: border-box;
+    min-width: 0;
+    line-height: 1.5;
+}
+
+.explorador p {
+    text-align: left;
+    margin: 10px 0 0;
+}
+
+.explorador h2 {
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* ===== Legenda das cores ===== */
+
+.legenda {
     display: flex;
-    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: var(--fraco);
+}
+
+.legenda span {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 8px;
 }
 
-main {
-    display: flex;
-    flex-direction: column;
-}
-
-.container{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-}
-
-/* texto do lado da imagem (placa-mãe) */
-.textoPlacaMae{
-    max-width: 50%;
-    text-align:justify ;
-}
-
-/* Configurações base para o container e imagem */
-.imagem {
-    position: relative;
+/* .dot é o quadrado colorido da legenda e da lista */
+.explorador .dot {
     display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
 }
 
-.placaMae {
-    display: block;
-    max-width: 85%;
-    height: auto;
-}
+.dot.i { background: var(--info); }
+.dot.g { background: var(--abre); }
 
-/* Configuração geral de todas as áreas interativas */
-.interativa {
-    position: absolute;
-}
+/* ===== Barra: Voltar, caminho e "Mostrar áreas" ===== */
 
-/* POSICIONAMENTO ESPECÍFICO DE CADA PONTO */
-.po1 {
-    /* processador */
-    width: 40%;
-    height: 40%;
-    top: 15%;
-    left: 20%;
-}
-
-.po2 {
-    /* Sata */
-    width: 13%;
-    height: 10%;
-    top: 90%;
-    left: 70%;
-}
-
-.po3 {
-    /* Memória Ram */
-    width: 12%;
-    height: 57%;
-    top: 7%;
-    left: 63%;
-}
-
-.po4 {
-    /* Slots de Expansão */
-    width: 14%;
-    height: 23%;
-    top: 67%;
-    left: 19%;
-}
-
-.epx {
-    /* Slots de Expansão (para contornar certinho) */
-    width: 190%;
-    height: 24%;
-    top: 0%;
-    left: 100%;
-}
-
-.po5 {
-    /* Painel Traseiro */
-    width: 13%;
-    height: 70%;
-    top: 0%;
-    left: 0%;
-}
-
-.po6 {
-    /* Fonte de alimentação*/
-    width: 6%;
-    height: 27%;
-    top: 29%;
-    left: 76%;
-}
-
-.fnt {
-    /* mesma gambiarra dos slots de expansão */
-    width: 100%;
-    height: 23%;
-    right: 950%;
-    bottom: 160%;
-}
-
-.texto {
-    text-align: justify;
-    color: #003F09;
-    padding-left: 10px;
-}
-
-/* Configuração geral de todas as caixas ocultas */
-.caixaOculta {
+.bar {
     display: flex;
-    flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    position: absolute;
-    top: 50%;
-    left: 110;
-    background-color: #cbfa8a;
-    color: #ffff;
-    padding: 12px;
-    border-radius: 6px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
-    width: 500px;
-    border: 2px solid #003F09;
-
-    /* Esconde as caixas por padrão */
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease;
+    gap: 10px;
+    margin-bottom: 12px;
 }
 
-.interativa:hover .caixaOculta {
-    /*Quando coloca o mouse em cima ele mostra a telinha*/
+.explorador button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+/* Botão Voltar, com o verde do site */
+.explorador .btn {
+    min-height: 44px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--verde);
+    color: #fff;
+    font-weight: bold;
+    font-size: 15px;
+    transition: background-color 0.2s;
+}
+
+.explorador .btn:hover:not(:disabled) {
+    background-color: var(--verde-escuro);
+}
+
+/* Botão desativado (não há cena anterior) */
+.explorador .btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* Contorno para quem navega com a tecla Tab */
+.explorador .btn:focus-visible {
+    outline: 3px solid var(--verde-escuro);
+    outline-offset: 2px;
+}
+
+/* Caminho (Computador › Gabinete aberto › ...) */
+.crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 15px;
+    color: var(--fraco);
+}
+
+.crumbs b {
+    color: var(--verde-escuro);
+}
+
+/* Opção "Mostrar áreas", alinhada à direita */
+.toggle {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--fraco);
+    min-height: 44px;
+}
+
+.toggle input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--verde);
+}
+
+/* ===== As duas colunas: imagem (maior) e painel (menor) ===== */
+
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+/* O palco onde a imagem aparece.
+   --ar é a proporção da imagem (largura ÷ altura), definida pelo JavaScript a cada cena.
+   width:min(...) limita a altura a 78% da tela nas imagens verticais */
+.stage {
+    --ar: 1.333;
+    position: relative;
+    background: #fff;
+    border-radius: 10px;
+    border: 2px solid var(--linha);
+    overflow: hidden;
+    aspect-ratio: var(--ar);
+    width: min(100%, calc(78vh * var(--ar)));
+    margin-inline: auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.stage svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: opacity 0.22s;
+}
+
+/* Transição ao trocar de cena */
+.stage svg.fade {
+    opacity: 0;
+}
+
+/* .hs = áreas transparentes sobre cada peça */
+.hs {
+    fill: transparent;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+    cursor: help;
+    transition: fill 0.15s, stroke 0.15s;
+    outline: none;
+}
+
+.hs.g {
+    cursor: pointer;
+}
+
+/* Com "Mostrar áreas" marcado, as áreas têm contorno tracejado */
+.show .hs.i { stroke: var(--info); stroke-dasharray: 4 3; }
+.show .hs.g { stroke: var(--abre); stroke-dasharray: 4 3; stroke-width: 2; }
+
+/* Área destacada (mouse em cima): preenchimento e contorno contínuo */
+.hs.i.on { fill: rgba(140, 198, 60, 0.25); stroke: var(--info); stroke-dasharray: none; stroke-width: 2.5; }
+.hs.g.on { fill: rgba(0, 66, 12, 0.18); stroke: var(--abre); stroke-dasharray: none; stroke-width: 2.5; }
+
+/* Na tela de detalhe, as áreas ficam ocultas */
+.hide-hs .hs {
+    display: none;
+}
+
+/* ===== Caixa de dica que acompanha o mouse =====
+   Mesmo visual das caixas verdes usadas antes nesta página */
+.tip {
+    position: absolute;
+    z-index: 3;
+    max-width: 280px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 2px solid var(--verde-escuro);
+    background-color: #cbfa8a;
+    color: var(--verde-escuro);
+    font-size: 14px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    pointer-events: none;   /* não bloqueia o mouse */
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.12s, transform 0.12s;
+}
+
+.tip.vis {
     opacity: 1;
-    visibility: visible;
+    transform: none;
+}
+
+.tip strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 2px;
+}
+
+.tip em {
+    display: block;
+    margin-top: 6px;
+    font-style: normal;
+    font-weight: bold;
+    color: var(--abre);
+}
+
+/* ===== Painel do lado direito ===== */
+
+.panel {
+    background: #fff;
+    border: 2px solid var(--linha);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/* Etiqueta "Componente" acima do título */
+.panel .kind {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.kind.i { background: var(--verde); }
+.kind.g { background: var(--abre); }
+
+/* Explicação mostrada ao passar o mouse. A altura mínima evita que o painel mude de tamanho */
+.panel .info {
+    min-height: 4.6em;
+    color: var(--fraco);
+    font-size: 15px;
+}
+
+/* Ficha da peça: item à esquerda, descrição à direita */
+.facts {
+    margin: 16px 0 0;
+    border-top: 1px solid var(--linha);
+}
+
+.facts li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--linha);
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr);
+    gap: 10px;
+    font-size: 14px;
+}
+
+.facts li b {
+    color: var(--verde);
+}
+
+/* Texto de aviso */
+.explorador .note {
+    font-size: 13px;
+    color: var(--fraco);
+}
+
+/* Sem animações quando o sistema pede menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    .stage svg,
+    .tip,
+    .hs {
+        transition: none;
+    }
 }

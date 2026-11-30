@@ -151,3 +151,18 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* "Veja também" no fim das páginas de problemas comuns (antigos e gamers) */
+.vejaTambem {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.vejaTambem a {
+    color: #003F09;
+    font-weight: bold;
+}
+
+.vejaTambem a:hover {
+    color: #369831;
+}
