@@ -32,7 +32,7 @@
         </nav>
     </header>
 
-    <!-- Conteúdo, AMANDA -->
+    <!-- Conteúdo, BERNARDO -->
 
     <main>
         <h1>Loop de reinicialização</h1>
