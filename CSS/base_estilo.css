@@ -19,7 +19,7 @@ body {
 
 /* Definição de padrões dos parágrafos */
 p,
-h1 {
+h1, ol>li {
     text-align: justify;
     color: #333333;
 }

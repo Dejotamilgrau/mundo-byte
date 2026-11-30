@@ -1,0 +1,196 @@
+/* Estilo da área administrativa (admin.php), criada na integração com o backend.
+ Usa as mesmas cores do site. Usar junto com reset.css, base_estilo.css e layout_estilo.css */
+
+.blocoAdmin h3 {
+    color: #003F09;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* ===== Formulário de cadastro/edição de página ===== */
+
+.formAdmin {
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+    padding: 20px;
+    margin-bottom: 30px;
+    background-color: #fff;
+    border-top: 4px solid #369831;
+    border-radius: 6px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.formAdmin label {
+    font-weight: bold;
+    color: #003F09;
+    margin-top: 10px;
+}
+
+/* Campos no mesmo cinza dos campos de login e pesquisa */
+.formAdmin input,
+.formAdmin select,
+.formAdmin textarea {
+    width: 100%;
+    padding: 7px;
+    box-sizing: border-box;
+    background-color: #D9D9D9;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.formAdmin input:focus,
+.formAdmin select:focus,
+.formAdmin textarea:focus {
+    outline: none;
+    border-color: #369831;
+    background-color: #fff;
+}
+
+.botoesForm {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* ===== Botões (mesmo verde escuro do botão de login) ===== */
+
+.formAdmin button,
+.tabelaAdmin button {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 4px;
+    background-color: #013300;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.formAdmin button:hover,
+.tabelaAdmin button:hover {
+    background-color: #369831;
+}
+
+.formAdmin .botaoSecundario {
+    background-color: #666666;
+}
+
+.tabelaAdmin .botaoExcluir {
+    background-color: #a02020;
+}
+
+.tabelaAdmin .botaoExcluir:hover {
+    background-color: #c62828;
+}
+
+/* ===== Tabelas ===== */
+
+/* No celular a tabela rola para o lado em vez de quebrar a página */
+.tabelaRolagem {
+    overflow-x: auto;
+}
+
+.tabelaAdmin {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    font-size: 14px;
+}
+
+.tabelaAdmin th {
+    background-color: #1c531b;
+    color: #fff;
+    text-align: left;
+    padding: 8px;
+}
+
+.tabelaAdmin td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #D9D9D9;
+    vertical-align: middle;
+}
+
+.tabelaAdmin tr:hover td {
+    background-color: #f3f9ec;
+}
+
+.tabelaAdmin td:last-child {
+    white-space: nowrap;
+}
+
+.tabelaAdmin td button + button {
+    margin-left: 6px;
+}
+
+/* ===== Mensagens (mesmas cores das telas de login e cadastro) ===== */
+
+.mensagem {
+    padding: 10px;
+    font-size: 14px;
+    line-height: 22px;
+    border-left: 4px solid;
+    border-radius: 4px;
+    max-width: 800px;
+}
+
+.mensagem-sucesso {
+    color: #003F09;
+    border-color: #369831;
+    background-color: #f3f9ec;
+}
+
+.mensagem-erro {
+    color: #7a1010;
+    border-color: #c62828;
+    background-color: #fdecea;
+}
+
+.etiquetaPendente {
+    color: #8a6100;
+    font-weight: bold;
+}
+
+/* ===== Seção "Conteúdo das páginas" (JS/admin_conteudo.js) ===== */
+
+/* Caixas de seleção ficam do tamanho normal, ao lado do texto */
+.formAdmin .opcaoCheck {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    color: #333333;
+}
+
+.formAdmin .opcaoCheck input {
+    width: auto;
+    accent-color: #369831;
+}
+
+.formAdmin input[type="file"] {
+    background-color: transparent;
+    padding: 6px 0;
+}
+
+/* Endereço que a página nova vai ter */
+.dicaCampo {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #666666;
+}
+
+#camposPesquisa {
+    display: flex;
+    flex-direction: column;
+}
+
+#camposPesquisa[hidden] {
+    display: none;
+}
+
+.mensagem a {
+    color: #003F09;
+    font-weight: bold;
+}
